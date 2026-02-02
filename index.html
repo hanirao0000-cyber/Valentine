@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: pink;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+.container {
+    text-align: center;
+}
+h1 {
+    font-size: 40px;
+    color: #b30059;
+}
+button {
+    font-size: 22px;
+    margin: 20px;
+    border: none;
+    font-weight: bold;
+    padding: 12px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+#yesBtn {
+    background: #ff3366;
+    color: white;
+}
+#noBtn {
+    background: white;
+    color: #ff3366;
+    position: absolute;
+}
+/* 💌 Thank You Fancy */
+.thankyou {
+    display: none;
+    font-family: 'Brush Script MT', cursive;
+    font-size: 55px;
+    color: #ff3399;
+    text-align: center;
+    animation: glow 1.5s infinite alternate;
+    text-shadow: 2px 2px 8px #ff99cc, -2px -2px 8px #ff66cc;
+}
+/* 💖 Fancy Love Text */
+.loveText {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 42px;
+    color: #ff0066;
+    margin-top: 20px;
+    animation: heartbeat 1s infinite;
+    text-shadow: 2px 2px 5px #ff99cc, -2px -2px 5px #ff66cc;
+    display: inline-block;
+    position: relative;
+}
+/* Sparkle Heart */
+.loveText::after {
+    content: " 💖";
+    position: absolute;
+    animation: sparkle 1.5s infinite alternate;
+}
+/* Animations */
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff99cc; }
+    to { text-shadow: 0 0 25px #ff3366; }
+}
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.15); }
+    60% { transform: scale(1); }
+    100% { transform: scale(1); }
+}
+@keyframes sparkle {
+    0% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.3); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.7; }
+}
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+<body>
+<div class="container" id="main">
+    <h1>Harshita, will you be my Valentine? 💖</h1>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+<div class="thankyou" id="thanks">
+    Thank You ❤️
+    <div class="loveText">I Love You Harshita</div>
+</div>
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const main = document.getElementById("main");
+const thanks = document.getElementById("thanks");
+const texts = [
+    "Are you sure?",
+    "Really?",
+    "Try again!",
+    "You sure?",
+    "Haha nice try!",
+    "No escape!",
+    "Nice try!",
+    "You can't escape ❤️"
+];
+let index = 0;
+noBtn.onclick = () => {
+    noBtn.innerText = texts[index % texts.length];
+    index++;
+    noBtn.style.left = Math.random() * (window.innerWidth - 150) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+};
+yesBtn.onclick = () => {
+    main.style.display = "none";
+    thanks.style.display = "block";
+    for (let i = 0; i < 30; i++) {
+        const c = document.createElement("div");
+        c.innerText = "🎉";
+        c.style.position = "fixed";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.top = "-20px";
+        c.style.animation = "confettiFall 3s linear";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3000);
+    }
+};
+function createHeart() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerText = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+}
+setInterval(createHeart, 600);
+</script>
+</body>
+  </html>
+  
